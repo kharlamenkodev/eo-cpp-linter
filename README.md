@@ -24,6 +24,54 @@ clang-tidy --load ./build/lib/EoTidyModule.so -p build path/to/file.cpp
 Some platforms emit the module as `libEoTidyModule.so`; either path is fine as
 long as it points to the built shared object.
 
+## Release Container
+
+The production image is separate from the dev container. It contains
+`clang-tidy-18`, the compiled EO module, and a small entrypoint that loads the
+module automatically.
+
+Build the image locally:
+
+```bash
+docker build -t eo-cpp-linter:local -f docker/release.Dockerfile .
+```
+
+Run it against a project with a compilation database:
+
+```bash
+docker run --rm \
+  -v "$PWD:/src" \
+  -w /src \
+  eo-cpp-linter:local \
+  -p build src/foo.cpp
+```
+
+If no `--checks` or `-checks` option is provided, the entrypoint defaults to
+`-*,eo-*`. You can override that per invocation:
+
+```bash
+docker run --rm \
+  -v "$PWD:/src" \
+  -w /src \
+  eo-cpp-linter:local \
+  --checks='-*,eo-final-or-abstract' src/foo.cpp -- -std=c++20
+```
+
+Recommended Docker Hub tags:
+
+- `yourdockerhub/eo-cpp-linter:0.1.0`: immutable release.
+- `yourdockerhub/eo-cpp-linter:0.1`: latest patch for a minor line.
+- `yourdockerhub/eo-cpp-linter:llvm18`: latest image on the LLVM 18 line.
+- `yourdockerhub/eo-cpp-linter:latest`: convenience tag for manual use.
+
+Prefer immutable version tags in CI.
+
+Publishing is handled by `.github/workflows/docker-release.yml` on tags such as
+`v0.1.0`. Configure these repository secrets before publishing:
+
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
+
 ## clang-tidy Configuration
 
 The repository `.clang-tidy` enables all checks:

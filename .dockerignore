@@ -1,0 +1,12 @@
+.git/
+build/
+cmake-build-*/
+.cache/
+
+*.o
+*.so
+*.a
+*.dylib
+*.dll
+*.exe
+
