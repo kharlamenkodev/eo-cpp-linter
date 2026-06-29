@@ -1,0 +1,15 @@
+{
+  "name": "eo-cpp-linter",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  },
+  "remoteUser": "ubuntu"
+}

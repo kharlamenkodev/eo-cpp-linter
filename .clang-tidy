@@ -1,0 +1,26 @@
+Checks: '-*,eo-*'
+CheckOptions:
+  - key: eo-no-getters-setters.IgnoredClassRegex
+    value: '^$'
+  - key: eo-no-getters-setters.IgnoredMethodRegex
+    value: '^$'
+  - key: eo-no-getters-setters.TreatIsAsGetter
+    value: 'false'
+  - key: eo-no-static-behavior.IgnoredClassRegex
+    value: '^$'
+  - key: eo-no-static-behavior.IgnoredMethodRegex
+    value: '^$'
+  - key: eo-immutable-object.IgnoredClassRegex
+    value: '^$'
+  - key: eo-immutable-object.IgnoredMethodRegex
+    value: '^$'
+  - key: eo-final-or-abstract.IgnoredClassRegex
+    value: '^$'
+  - key: eo-contracts.IgnoredClassRegex
+    value: '^$'
+  - key: eo-contracts.IgnoredMethodRegex
+    value: '^$'
+  - key: eo-name-is-not-job-title.IgnoredClassRegex
+    value: '^$'
+  - key: eo-name-is-not-job-title.ForbiddenSuffixes
+    value: 'er,or,Manager,Service,Controller,Factory,Helper,Utils'
